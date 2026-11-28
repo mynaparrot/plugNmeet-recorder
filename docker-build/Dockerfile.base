@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 ARG TARGETPLATFORM
-ARG FFMPEG_VERSION=9.0
+ARG FFMPEG_VERSION=9.1
 
 # install deps
 RUN apt-get update && \
