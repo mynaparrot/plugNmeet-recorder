@@ -21,11 +21,13 @@ import (
 func provideAppConfig(configFile string, recorderMode config.AppMode) (*config.AppConfig, error) {
 	yamlFile, err := os.ReadFile(configFile)
 	if err != nil {
+		logrus.WithError(err).Errorf("failed to read config file %s", configFile)
 		return nil, fmt.Errorf("failed to read config file %s: %w", configFile, err)
 	}
 
 	var appCnf config.AppConfig
 	if err := yaml.Unmarshal(yamlFile, &appCnf); err != nil {
+		logrus.WithError(err).Errorf("failed to unmarshal config file %s", configFile)
 		return nil, fmt.Errorf("failed to unmarshal config file %s: %w", configFile, err)
 	}
 
@@ -35,6 +37,7 @@ func provideAppConfig(configFile string, recorderMode config.AppMode) (*config.A
 
 	wd, err := os.Getwd()
 	if err != nil {
+		logrus.WithError(err).Error("failed to get current working directory")
 		return nil, fmt.Errorf("failed to get current working directory: %w", err)
 	}
 	appCnf.RootWorkingDir = wd
@@ -42,6 +45,7 @@ func provideAppConfig(configFile string, recorderMode config.AppMode) (*config.A
 	// Initialize the configuration, setting default values and creating necessary directories.
 	initializedAppCnf, err := config.Initialize(&appCnf)
 	if err != nil {
+		logrus.WithError(err).Error("failed to initialize config")
 		return nil, fmt.Errorf("failed to initialize config: %w", err)
 	}
 
@@ -52,6 +56,7 @@ func provideAppConfig(configFile string, recorderMode config.AppMode) (*config.A
 func provideLogger(appCnf *config.AppConfig) (*logrus.Logger, error) {
 	logger, err := logging.NewLogger(&appCnf.LogSettings)
 	if err != nil {
+		logrus.WithError(err).Error("failed to setup logger")
 		return nil, fmt.Errorf("failed to setup logger: %w", err)
 	}
 
