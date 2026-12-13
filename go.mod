@@ -3,8 +3,8 @@ module github.com/mynaparrot/plugnmeet-recorder
 go 1.27.4
 
 require (
-	github.com/chromedp/cdproto v0.160.12
-	github.com/chromedp/chromedp v0.24.6
+	github.com/chromedp/cdproto v0.161.4
+	github.com/chromedp/chromedp v0.24.8
 	github.com/goccy/go-yaml v1.19.2
 	github.com/hashicorp/go-retryablehttp v0.7.8
 	github.com/mynaparrot/plugnmeet-protocol v1.6.4-0.20261205183707-79d748784599
