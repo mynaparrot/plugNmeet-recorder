@@ -235,6 +235,12 @@ func (c *RecorderController) handlePostRecordingTranscoding(task *plugnmeet.Tran
 		return nil
 	}
 
+	// Ensure the final output directory exists before the ffmpeg/rename step
+	if err := os.MkdirAll(finalPath, 0755); err != nil {
+		log.WithError(err).Errorf("Failed to create final output directory: %s", finalPath)
+		return err // NAK will handle re-queueing
+	}
+
 	if c.cnf.Recorder.PostMp4Convert {
 		preArgs, err := shell.Fields(c.cnf.FfmpegSettings.PostRecording.PreInput, nil)
 		if err != nil {
