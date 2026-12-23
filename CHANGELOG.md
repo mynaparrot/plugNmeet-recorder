@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.4](https://github.com/mynaparrot/plugNmeet-recorder/compare/v2.3.3...v2.3.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* ensure the final output directory exists before the ffmpeg/rename step ([188c80e](https://github.com/mynaparrot/plugNmeet-recorder/commit/188c80e06c1d22252ad54ef69cf69ff7f1b4d88d))
+
 ## [2.3.3](https://github.com/mynaparrot/plugNmeet-recorder/compare/v2.3.2...v2.3.3) (2026-12-22)
 
 
