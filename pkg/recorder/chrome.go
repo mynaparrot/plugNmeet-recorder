@@ -175,13 +175,13 @@ func (r *Recorder) launchChrome() {
 		chromedp.Click("button[id=listenOnlyJoin]", chromedp.NodeVisible),
 		// Move the mouse to the top-left corner to remove hover effects.
 		chromedp.MouseEvent(chromedp.MouseMoved, 0, 0),
-		r.waitVisibleWithTimeout("div[id=main-area]", waitForSelectorTimeout),
+		r.waitVisibleWithTimeout("[data-pnm-ready=\"room\"], div[id=main-area]", waitForSelectorTimeout),
 		chromedp.Func(func(context.Context, *chromedp.Target) error {
 			// wait to make sure videos are all loaded properly
 			time.Sleep(time.Second * 3)
 			return r.launchFfmpegProcess()
 		}),
-		chromedp.WaitVisible("div[id=errorPage]"),
+		chromedp.WaitVisible("[data-pnm-screen=\"error\"], [data-pnm-screen=\"e2ee\"], div[id=errorPage]"),
 		chromedp.Func(func(context.Context, *chromedp.Target) error {
 			log.Infoln("Got error page, closing recorder")
 			r.Close(plugnmeet.RecordingTasks_STOP, nil)
